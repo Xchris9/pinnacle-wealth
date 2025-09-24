@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Pinnacle Wealth Management</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #1e3c72;
+            text-decoration: none;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-links a:hover {
+            color: #2a5298;
+        }
+        
+        .nav-links a.active {
+            color: #ff6b6b;
+            font-weight: 600;
+        }
+        
+        /* Hero Section */
+        .about-hero {
+            padding: 100px 0 80px;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .about-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><defs><radialGradient id="grad"><stop offset="0%" stop-color="%23ffffff" stop-opacity="0.1"/><stop offset="100%" stop-color="%23ffffff" stop-opacity="0"/></radialGradient></defs><circle cx="500" cy="500" r="500" fill="url(%23grad)"/></svg>') center/cover;
+            animation: pulse 15s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 0.6; transform: scale(1.1); }
+        }
+        
+        .about-hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .about-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+        
+        .about-hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+        
+        /* Main Content */
+        .main-content {
+            padding: 80px 0;
+        }
+        
+        .section {
+            margin-bottom: 60px;
+        }
+        
+        .section h2 {
+            font-size: 2.5rem;
+            color: #1e3c72;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        
+        .section h3 {
+            font-size: 1.8rem;
+            color: #2a5298;
+            margin-bottom: 1.5rem;
+        }
+        
+        .section p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            color: #555;
+        }
+        
+        /* Two Column Layout */
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        
+        .column-content {
+            padding: 2rem;
+        }
+        
+        .column-image {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            border-radius: 15px;
+            padding: 3rem;
+            color: white;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(30, 60, 114, 0.3);
+        }
+        
+        /* Team Section */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .team-member {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(46, 82, 152, 0.1);
+        }
+        
+        .team-member:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+        }
+        
+        .team-photo {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(45deg, #ff6b6b, #ff8e8e);
+            border-radius: 50%;
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+            font-weight: bold;
+        }
+        
+        .team-member h4 {
+            font-size: 1.4rem;
+            color: #1e3c72;
+            margin-bottom: 0.5rem;
+        }
+        
+        .team-member .position {
+            color: #ff6b6b;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .team-member p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #666;
+        }
+        
+        /* Values Section */
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .value-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(46, 82, 152, 0.1);
+        }
+        
+        .value-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .value-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(45deg, #1e3c72, #2a5298);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            color: white;
+            font-size: 2rem;
+        }
+        
+        .value-card h4 {
+            font-size: 1.3rem;
+            color: #1e3c72;
+            margin-bottom: 1rem;
+        }
+        
+        .value-card p {
+            font-size: 0.95rem;
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            padding: 60px 0;
+            text-align: center;
+            color: white;
+            margin-top: 60px;
+        }
+        
+        .cta-section h3 {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .cta-section p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(45deg, #ff6b6b, #ff8e8e);
+            color: white;
+            padding: 15px 35px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(255, 107, 107, 0.3);
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255, 107, 107, 0.4);
+        }
+        
+        /* Footer */
+        footer {
+            background: #1a1a1a;
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-section h4 {
+            margin-bottom: 1rem;
+            color: #ff6b6b;
+        }
+        
+        .footer-section p {
+            opacity: 0.8;
+            line-height: 1.6;
+        }
+        
+        .footer-bottom {
+            border-top: 1px solid #333;
+            padding-top: 20px;
+            opacity: 0.7;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .about-hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .two-column {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .team-grid,
+            .values-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="index.html" class="logo">Pinnacle Wealth</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html" class="active">About</a></li>
+                <li><a href="index.html#services">Services</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="about-hero">
+        <div class="container">
+            <div class="about-hero-content">
+                <h1>About Pinnacle Wealth Management</h1>
+                <p>Dedicated to your financial success through expert portfolio management, strategic income generation, and personalized wealth-building solutions.</p>
+            </div>
+        </div>
+    </section>
+
+    <main class="main-content">
+        <div class="container">
+            
+            <section class="section">
+                <div class="two-column">
+                    <div class="column-content">
+                        <h3>Our Story</h3>
+                        <p>Founded in 2008, Pinnacle Wealth Management emerged from a simple yet powerful vision: to provide individuals and families with the same level of sophisticated financial management traditionally reserved for institutional investors.</p>
+                        <p>Our founders recognized that successful wealth management requires more than just investment selection—it demands a deep understanding of each client's unique goals, risk tolerance, and life circumstances. This philosophy continues to guide everything we do today.</p>
+                        <p>Over the years, we have grown from a small boutique firm to a trusted partner managing over $2.5 billion in client assets, while maintaining our commitment to personalized service and exceptional results.</p>
+                    </div>
+                    <div class="column-image">
+                        <h3>15+ Years</h3>
+                        <p>Of proven expertise in financial markets and portfolio management</p>
+                        <div style="margin: 2rem 0; font-size: 3rem;">📈</div>
+                        <p>Consistently delivering superior risk-adjusted returns for our clients</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <h2>Our Leadership Team</h2>
+                <div class="team-grid">
+                    <div class="team-member">
+                        <div class="team-photo">MJ</div>
+                        <h4>Michael Johnson</h4>
+                        <div class="position">Chief Executive Officer & Founder</div>
+                        <p>With over 20 years in investment management, Michael leads our strategic vision and client relationships. Previously managed portfolios at Goldman Sachs and holds CFA designation.</p>
+                    </div>
+                    <div class="team-member">
+                        <div class="team-photo">SR</div>
+                        <h4>Sarah Rodriguez</h4>
+                        <div class="position">Chief Investment Officer</div>
+                        <p>Sarah oversees our investment strategies and risk management. Former portfolio manager at Fidelity with expertise in alternative investments and income generation strategies.</p>
+                    </div>
+                    <div class="team-member">
+                        <div class="team-photo">DK</div>
+                        <h4>David Kim</h4>
+                        <div class="position">Head of Client Services</div>
+                        <p>David ensures exceptional client experiences and oversees our financial planning services. MBA in Finance from Wharton and certified financial planner (CFP).</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="two-column">
+                    <div class="column-image">
+                        <h3>Our Approach</h3>
+                        <div style="margin: 2rem 0; font-size: 3rem;">🎯</div>
+                        <p>Evidence-based investment strategies combined with personalized financial planning</p>
+                    </div>
+                    <div class="column-content">
+                        <h3>Investment Philosophy</h3>
+                        <p>We believe successful investing requires discipline, diversification, and a long-term perspective. Our investment approach is grounded in academic research and time-tested principles, while remaining flexible enough to adapt to changing market conditions.</p>
+                        <p>We focus on building robust portfolios that can generate consistent income while preserving and growing capital over time. Our strategies emphasize risk management without sacrificing growth potential.</p>
+                        <p>Every client receives a customized investment solution designed to meet their specific objectives, whether that's generating retirement income, building wealth for future generations, or achieving other financial milestones.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <h2>Our Core Values</h2>
+                <div class="values-grid">
+                    <div class="value-card">
+                        <div class="value-icon">🤝</div>
+                        <h4>Trust & Integrity</h4>
+                        <p>We operate with complete transparency and always put our clients' interests first. Trust is the foundation of every relationship we build.</p>
+                    </div>
+                    <div class="value-card">
+                        <div class="value-icon">🎖️</div>
+                        <h4>
